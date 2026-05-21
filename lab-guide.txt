@@ -1,0 +1,86 @@
+LAB GUIDE: Week 5 — Keyword Search and Regular Expressions
+===========================================================
+
+PREREQUISITES
+-------------
+- EnCase Forensic installed and licensed
+- Forensic disk image loaded and indexed (or ready for RAW search)
+- Target keyword identified: '55-501165 Digital Forensics'
+
+STEP-BY-STEP INSTRUCTIONS
+--------------------------
+
+PART 1: CONFIGURE THE KEYWORD SEARCH
+--------------------------------------
+Step 1: In EnCase, go to the Keywords tab (or Tools > Keywords).
+Step 2: Click 'New' to create a new keyword entry.
+Step 3: Enter the keyword: 55-501165 Digital Forensics
+Step 4: Under Encodings, enable:
+        [x] ANSI Latin-1
+        [x] Unicode
+        Leave Case Sensitive UNCHECKED for broader matching.
+Step 5: Save the keyword.
+
+PART 2: RUN THE SEARCH (RAW MODE)
+-----------------------------------
+Step 6: Select your evidence item in the Tree pane.
+Step 7: Right-click and choose 'Search'.
+Step 8: Ensure the keyword you created is checked in the keyword list.
+Step 9: Click Start — EnCase will scan the entire disk image directly.
+Step 10: When complete, open the Keyword Hits tab to view results.
+Step 11: Record the total number of Items and Hits reported.
+
+PART 3: ANALYSE THE RESULTS
+-----------------------------
+Step 12: In the Keyword Hits panel, expand each hit to see the file path.
+Step 13: For each result, record:
+         - Filename and full path
+         - File type (check Signature column)
+         - Whether the file is deleted (red background in EnCase)
+         - Which encoding the hit was found in
+Step 14: Identify hits in:
+         a) Active files (Windows\Keywords folder)
+         b) Deleted files ($Recycle.Bin)
+         c) Unallocated space (erased files)
+         d) System files ($MFT)
+         e) Image files (EXIF metadata)
+Step 15: Screenshot the results panel showing all hit locations.
+
+PART 4: EXAMINE SPECIFIC HIT LOCATIONS
+----------------------------------------
+Step 16: Click a hit in the Keyword Hits panel — EnCase highlights the match
+         in the Text or Hex viewer below.
+Step 17: For deleted files, note the file path starts with $Recycle.Bin or is
+         in unallocated space — confirm the data was recoverable.
+Step 18: For $MFT hits, note these are system metadata entries where the
+         filename or path string appeared in the file table records.
+Step 19: For image files, switch to the 'Doc' tab to view EXIF metadata and
+         confirm the keyword is embedded in the image properties.
+
+PART 5: INDEXED SEARCH COMPARISON
+-----------------------------------
+Step 20: Ensure the evidence was indexed during processing (re-process with
+         'Index Text and Metadata' enabled if needed).
+Step 21: Go to Tools > Index Search.
+Step 22: Enter the same keyword and run the indexed search.
+Step 23: Compare the results:
+         - Are deleted files found? (May differ from RAW results)
+         - Is $MFT included? (Typically not indexed)
+         - Are image files found? (EXIF yes, raw pixel data no)
+Step 24: Note the speed difference — the indexed search returns results
+         immediately as no disk scan is required.
+
+PART 6: DOCUMENT YOUR FINDINGS
+--------------------------------
+Step 25: Bookmark all relevant hits using EnCase's bookmark feature.
+Step 26: Add comments explaining the significance of each location.
+Step 27: Screenshot the configuration, results, and key individual hits.
+
+EXPECTED OUTCOMES
+-----------------
+- 14 items and 21 hits are found with the specified keyword.
+- Hits appear across ANSI, UTF-8, UTF-16 LE, and UTF-16 BE encoded files.
+- The keyword is recovered from deleted files and unallocated space.
+- $MFT entries contain the keyword in system metadata.
+- Image files contain the keyword in EXIF metadata.
+- Indexed search is faster but misses some locations found by RAW search.
